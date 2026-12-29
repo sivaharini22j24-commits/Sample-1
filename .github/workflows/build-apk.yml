@@ -1,0 +1,78 @@
+name: Build and publish APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Resolve dependencies
+        working-directory: Source-Code
+        run: flutter pub get
+
+      - name: Analyze
+        working-directory: Source-Code
+        run: flutter analyze --no-fatal-infos
+
+      - name: Test
+        working-directory: Source-Code
+        run: flutter test
+
+      - name: Build release APK
+        working-directory: Source-Code
+        run: flutter build apk --release
+
+      - name: Copy APK to release folder
+        run: |
+          mkdir -p apk
+          cp Source-Code/build/app/outputs/flutter-apk/app-release.apk \
+            apk/skill-prerequisite-map-1.0.0.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: skill-prerequisite-map-apk
+          path: apk/skill-prerequisite-map-1.0.0.apk
+          if-no-files-found: error
+
+      - name: Commit and push APK
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apk/skill-prerequisite-map-1.0.0.apk
+          if git diff --cached --quiet; then
+            echo "APK is unchanged."
+            exit 0
+          fi
+          git commit -m "chore(release): publish Android APK [skip ci]"
+          git push origin HEAD:main

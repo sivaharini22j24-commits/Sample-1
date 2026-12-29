@@ -1,0 +1,38 @@
+name: skill_prerequisite_map
+description: "Learn skills by linking prerequisites, viewing learning sequences, and tracking mastery."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^3.5.0
+
+  # Local relational storage (SQLite)
+  sqflite: ^2.4.8
+  sqflite_common_ffi_web: ^1.1.1
+  path: ^1.9.0
+
+  # Routing & IDs
+  go_router: ^18.2.1
+  uuid: ^4.7.0
+
+  # Prerequisite DAG visualization (Sugiyama layered layout)
+  graphview: ^1.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+  # Enables in-memory SQLite for unit/repository tests
+  sqflite_common_ffi: ^2.4.8
+
+flutter:
+  uses-material-design: true
