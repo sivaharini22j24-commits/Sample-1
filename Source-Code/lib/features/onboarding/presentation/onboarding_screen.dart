@@ -21,12 +21,15 @@ class OnboardingScreen extends ConsumerWidget {
               children: [
                 const Icon(Icons.account_tree, size: 72),
                 const SizedBox(height: 20),
-                Text('Skill Prerequisite Map',
-                    style: Theme.of(context).textTheme.headlineMedium,
-                    textAlign: TextAlign.center),
+                Text(
+                  'Learn the right skill in the right order',
+                  style: Theme.of(context).textTheme.headlineMedium,
+                  textAlign: TextAlign.center,
+                ),
                 const SizedBox(height: 12),
                 const Text(
-                  'Organize skills, track prerequisites, and follow a clear learning path.',
+                  'Create a skill map, connect prerequisite topics, mark what '
+                  'you understand, and follow your next step.',
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 24),
